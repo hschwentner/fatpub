@@ -963,6 +963,7 @@ sub replaceWithStylesInPart {
 
 sub translateAsides {
     my $text = shift;
+    my $markers = $settings{'aside_markers'} // 'keep';
 
     $text =~
         s{
@@ -974,7 +975,13 @@ sub translateAsides {
         }{
             replaceWithStylesInBox($1)
         }sxge;
-    $text =~ s/^(\{\/?aside\})$/::: {custom-style="CHAP_BM_PD"}\n$1\n:::/gm;      
+    # The box is already in the styles of its paragraphs. Templates without a
+    # style for the {aside} lines drop them instead of keeping them as text.
+    if ($markers eq 'drop') {
+        $text =~ s/^\{\/?aside\}\n+//gm;
+    } else {
+        $text =~ s/^(\{\/?aside\})$/::: {custom-style="CHAP_BM_PD"}\n$1\n:::/gm;
+    }
 
     return $text;
 }

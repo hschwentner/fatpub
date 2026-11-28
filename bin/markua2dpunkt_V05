@@ -36,6 +36,10 @@ my %settings = (
 	# Index entries become Word XE fields, which Word turns into the index.
 	index_entries => 'word_fields',
 
+	# Boxes (A>) are told apart by their paragraph styles alone; the template
+	# has no style for the {aside} lines around them.
+	aside_markers => 'drop',
+
 	# Lists
 	bullets_have_their_own_style => 0, 	# 1 == true
 	bullet_level_2 => '',                  # for BL_BL_DING
