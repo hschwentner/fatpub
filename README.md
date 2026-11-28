@@ -128,6 +128,24 @@ Four asterisks and a colon are used to markup dialog between several speakers. Q
 ****Butch:**** "Zed's dead, baby. Zed's dead..."
 ```
 
+### Boxes with a heading
+
+A box that has a heading of its own is written like a blockquote, with `A>` in
+front of every line:
+
+```markdown
+A> ## A box with a heading
+A>
+A> The box may have several paragraphs.
+A>
+A> This is the second one.
+```
+
+The heading and the paragraphs get the box styles of the template. Around the
+box, fatpub puts the lines `{aside}` and `{/aside}` in the style `CHAP_BM_PD`.
+Where a template has no such style, it drops them through the `aside_markers`
+setting; otherwise they would end up as text in the document.
+
 ### Index entries
 
 An index entry stands behind the term it points to and does not show up in the
